@@ -1,5 +1,7 @@
 # Gitskills
 
+[中文](README.md) · [English](README.en.md)
+
 **A gallery of GitHub projects with their real demo footage — plus a browsable index of agent skills.**
 
 Not an "awesome list" that only hands you links, and not a skill store that picks for you. Project cards use the authors' own demos and interface screenshots, so the detail page shows what it actually looks like when it runs. The skills side lays out 3,978 `SKILL.md` files by category, risk level and Claude / Codex compatibility, so you can pick one for your own agent.

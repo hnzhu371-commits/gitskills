@@ -1,5 +1,7 @@
 # Gitskills
 
+[中文](README.md) · [English](README.en.md)
+
 **一个给「想动手试」的人看的 GitHub 项目画廊 + agent 技能索引。**
 
 不做「awesome 清单」那种只给链接的目录，也不做替你打包好的技能商店：项目卡片直接放作者官方的演示原片和界面截图，进详情页就能看它到底长什么样、跑起来是什么效果；技能库把 3,978 个 `SKILL.md` 按分类、风险等级、Claude / Codex 适配度摊开，挑一个装进自己的 agent。
