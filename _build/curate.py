@@ -223,8 +223,8 @@ TOPICS = [
 CATS = [("all", "全部"), ("video", "视频创作"), ("agent", "Agent 与编码"),
         ("skill", "Skill 与设计"), ("data", "数据可视化"), ("tool", "自动化与工具")]
 
-FEATURED = ["langgenius/dify", "OpenMontageInc/OpenMontage", "heygen-com/hyperframes",
-            "lemomo-ai/lemo-opuscar", "4ian/GDevelop", "apache/superset"]
+# 首屏规则：第 1 位永远是 gitskills 本体（pin.json），后面只放 3 个带演示视频的项目
+FEATURED = ["OpenMontageInc/OpenMontage", "heygen-com/hyperframes", "lemomo-ai/lemo-opuscar"]
 
 MEDIA_TITLE = ["官方主视觉", "实机界面", "使用效果", "细节 / 对比"]
 
