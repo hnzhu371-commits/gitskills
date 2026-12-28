@@ -1,0 +1,102 @@
+{
+ "id": "80f7d4834d",
+ "name": "gitskills",
+ "full": "hnzhu371-commits/gitskills",
+ "subtitle": "把 GitHub 项目的官方演示原片摊开来看的画廊，外加 3,978 个 agent 技能索引",
+ "tags": [
+  "项目发现",
+  "技能索引"
+ ],
+ "steps": [
+  "打开首页往下，全部项目卡都在一处，按分类或热度挑一个",
+  "点卡进详情，先看作者自己的演示原片，再看三步上手",
+  "想装 Skill 就切到技能库，按分类和风险筛，右上角可换英文"
+ ],
+ "watch": "封面用的是不是作者自己的原片，详情页的演示能不能直接播",
+ "learn": "一套「给项目配真实演示」的信息组织方式",
+ "cat": "tool",
+ "repo": "https://github.com/hnzhu371-commits/gitskills",
+ "stars": 1,
+ "lang": "HTML",
+ "license": "MIT",
+ "pushed": "2026-12-28",
+ "mediaIntro": "本站自带截图，共 4 张，点开大图看细节。",
+ "media": [
+  {
+   "id": "80f7d4834d-0",
+   "file": "media/4e70fd912a7965850354.webp",
+   "sm": "media/4e70fd912a7965850354-sm.webp",
+   "w": 1600,
+   "h": 1000,
+   "title": "首屏",
+   "note": "1600×1000 · 本站截图",
+   "sourceUrl": "https://gitskills.hnzhu371.workers.dev/"
+  },
+  {
+   "id": "80f7d4834d-1",
+   "file": "media/c375d653132a626dfdad.webp",
+   "sm": "media/c375d653132a626dfdad-sm.webp",
+   "w": 1600,
+   "h": 1000,
+   "title": "发现页",
+   "note": "1600×1000 · 本站截图",
+   "sourceUrl": "https://gitskills.hnzhu371.workers.dev/"
+  },
+  {
+   "id": "80f7d4834d-2",
+   "file": "media/cad39057da5c622abc6d.webp",
+   "sm": "media/cad39057da5c622abc6d-sm.webp",
+   "w": 1600,
+   "h": 1000,
+   "title": "项目详情",
+   "note": "1600×1000 · 本站截图",
+   "sourceUrl": "https://gitskills.hnzhu371.workers.dev/"
+  },
+  {
+   "id": "80f7d4834d-3",
+   "file": "media/2648385961ac73f59e15.webp",
+   "sm": "media/2648385961ac73f59e15-sm.webp",
+   "w": 1600,
+   "h": 1000,
+   "title": "技能库",
+   "note": "1600×1000 · 本站截图",
+   "sourceUrl": "https://gitskills.hnzhu371.workers.dev/"
+  }
+ ],
+ "video": {
+  "file": "media/v/b9745544cad94187dca1.mp4",
+  "poster": "media/v/b9745544cad94187dca1.webp",
+  "posterSm": "media/v/b9745544cad94187dca1-sm.webp",
+  "w": 1280,
+  "h": 720,
+  "dur": 15,
+  "sourceUrl": "https://gitskills.hnzhu371.workers.dev/"
+ },
+ "en": {
+  "subtitle": "A gallery that shows GitHub projects through the authors' own demo footage, plus an index of 3,978 agent skills",
+  "tags": [
+   "Discovery",
+   "Skill index"
+  ],
+  "learn": "A way of organising a project list around real demos instead of link dumps",
+  "watch": "Whether the cover is the author's own footage and whether the detail page plays it directly",
+  "steps": [
+   "Open the home page and scroll: every project card is in one grid, filter by category or popularity",
+   "Open a card to see the author's own demo first, then the three-step setup",
+   "Switch to the skills tab to pick a SKILL.md by category and risk; the EN toggle is top right"
+  ],
+  "mediaIntro": "Screenshots of this site itself, 4 in total."
+ },
+ "heroStill": "media/c375d653132a626dfdad.webp",
+ "videos": [
+  {
+   "file": "media/v/b9745544cad94187dca1.mp4",
+   "poster": "media/v/b9745544cad94187dca1.webp",
+   "posterSm": "media/v/b9745544cad94187dca1-sm.webp",
+   "w": 1280,
+   "h": 720,
+   "dur": 15,
+   "sourceUrl": "https://gitskills.hnzhu371.workers.dev/"
+  }
+ ]
+}

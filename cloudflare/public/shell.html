@@ -516,7 +516,7 @@ const go = h => { location.hash = h; window.scrollTo({ top: 0, behavior: 'instan
 try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
 /* ---------- 多语言：简体中文 / English ---------- */
 /* 数据版本号：改了任何一个 json 就换一下，免得浏览器吃旧缓存 */
-const DATA_V = '2026-12-28-3';
+const DATA_V = '2026-12-28-4';
 const LANG_KEY = 'gs_lang';
 const pickLang = () => {
   try {const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'zh') return q;} catch (e) {}
@@ -721,7 +721,8 @@ const T = {
 };
 const t = k => {const v = T[k]; return v ? (en() ? v[1] : v[0]) : k;};
 /* 媒体图的标题 / 注释：数据里存的是中文，英文页按映射翻 */
-const MT_EN = {'官方主视觉': 'Official key visual', '实机界面': 'Live interface', '使用效果': 'Result', '细节 / 对比': 'Detail / comparison'};
+const MT_EN = {'官方主视觉': 'Official key visual', '实机界面': 'Live interface', '使用效果': 'Result', '细节 / 对比': 'Detail / comparison',
+  '首屏': 'Landing', '发现页': 'Discovery', '项目详情': 'Project detail', '技能库': 'Skills'};
 const mTitle = x => en() ? (MT_EN[x.title] || x.title) : x.title;
 const mNote = x => en() ? (x.w + '×' + x.h + ' · ' + t('detail.note')) : x.note;
 const setLang = v => {
@@ -848,14 +849,16 @@ function Hero({list, onOpen}) {
   if (!list.length) return null;
   const cur = list[i % list.length];
   const shot = cur.media[0];
-  const v = cur.video;
+  /* heroStill：指定一张静态图当首屏主视觉，就不用视频（免得画面与标题文字打架） */
+  const v = cur.heroStill ? null : cur.video;
+  const heroFile = cur.heroStill || shot.file;
   return html`<section class="hero">
     <div class="hero-bg">${v
       ? html`<video src=${v.file} poster=${v.poster} muted loop playsInline autoPlay preload="none"></video>`
-      : html`<img src=${shot.file} alt=""/>`}</div>
+      : html`<img src=${heroFile} alt=""/>`}</div>
     <div class="hero-main" key=${cur.id}>${v
       ? html`<video src=${v.file} poster=${v.poster} muted loop playsInline autoPlay></video>`
-      : html`<img src=${shot.file} alt=${cur.name}/>`}</div>
+      : html`<img src=${heroFile} alt=${cur.name}/>`}</div>
     <div class="hero-grad"></div>
     <div class="hero-body"><div class="wrap"><div class="hero-row">
       <div class="hero-txt">

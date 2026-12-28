@@ -278,11 +278,22 @@ def build():
     ids = {p['full']: p['id'] for p in projects}
     topics = [{"slug": s, "title": t, "desc": d,
                "ids": [ids[f] for f in fl if f in ids]} for s, t, d, fl in TOPICS]
+    # 置顶：pin.json 里那一条（本站自己）永远排在项目和推荐位的第一位
+    feats = [ids[f] for f in FEATURED if f in ids]
+    pin_path = os.path.join(ROOT, 'pin.json')
+    if os.path.exists(pin_path):
+        pin = json.load(open(pin_path, encoding='utf-8'))
+        projects = [p for p in projects if p.get('full') != pin['full']]
+        projects.insert(0, pin)
+        feats = [pin['id']] + [x for x in feats if x != pin['id']]
+        ids = {p['full']: p['id'] for p in projects}
+        topics = [{"slug": s, "title": t, "desc": d,
+                   "ids": [ids[f] for f in fl if f in ids]} for s, t, d, fl in TOPICS]
     data = {
         "projects": projects,
         "topics": topics,
         "cats": [{"key": k, "label": v} for k, v in CATS],
-        "featuredIds": [ids[f] for f in FEATURED if f in ids],
+        "featuredIds": feats,
         "checkedAt": datetime.date.today().isoformat(),
         "catalogVersion": "2.0.0",
     }

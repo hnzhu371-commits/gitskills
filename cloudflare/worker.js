@@ -273,6 +273,9 @@ function ssrHome(data, repos, seed, en) {
   const grid = shuffleBy(nodes, seed).slice(0, 60)
     .map(x => (x.t === 'r' ? repoCardHTML(x.v, en) : cardHTML(x.v, en))).join('');
   const shot = hero && hero.media && hero.media[0] ? hero.media[0] : null;
+  /* 指定了 heroStill 就用静态图当首屏主视觉，否则仍按视频/首图 */
+  const heroVid = hero && hero.heroStill ? null : (hero && hero.video);
+  const heroImg = hero && (hero.heroStill || (shot && shot.file));
 
   return `<header class="hd"><div class="hd-in">
   <a class="logo" href="#/"><i>▶</i>Gitskills</a>
@@ -281,12 +284,12 @@ function ssrHome(data, repos, seed, en) {
   <div class="lang"><a class="lg${en ? '' : ' on'}" href="?lang=zh">简中</a><a class="lg${en ? ' on' : ''}" href="?lang=en">EN</a></div>
   <div class="auth"><a class="btn btn-p" href="/api/auth/login"><span class="gh">&lt;/&gt;</span><span class="gh-txt">${en ? 'Sign in with GitHub' : 'GitHub 登录'}</span></a></div>
 </div></header>` + (hero && shot ? `<section class="hero">
-  <div class="hero-bg">${hero.video
-    ? `<video src="${esc(hero.video.file)}" poster="${esc(hero.video.poster)}" muted loop playsinline autoplay preload="none"></video>`
-    : `<img src="${esc(shot.file)}" alt=""/>`}</div>
-  <div class="hero-main">${hero.video
-    ? `<video src="${esc(hero.video.file)}" poster="${esc(hero.video.poster)}" muted loop playsinline autoplay></video>`
-    : `<img src="${esc(shot.file)}" alt="${esc(hero.name)}"/>`}</div>
+  <div class="hero-bg">${heroVid
+    ? `<video src="${esc(heroVid.file)}" poster="${esc(heroVid.poster)}" muted loop playsinline autoplay preload="none"></video>`
+    : `<img src="${esc(heroImg)}" alt=""/>`}</div>
+  <div class="hero-main">${heroVid
+    ? `<video src="${esc(heroVid.file)}" poster="${esc(heroVid.poster)}" muted loop playsinline autoplay></video>`
+    : `<img src="${esc(heroImg)}" alt="${esc(hero.name)}"/>`}</div>
   <div class="hero-grad"></div>
   <div class="hero-body"><div class="wrap"><div class="hero-row"><div class="hero-txt">
     <h1>${esc(hero.name)}</h1>
@@ -324,8 +327,9 @@ function preloadLinks(data) {
 async function renderHome(request, env) {
   const url = new URL(request.url);
   /* 前端外壳用 shell.html：assets 里同名 index.html 会被历史缓存咬住，换独立路径才能保证更新 */
+  /* 前端外壳与数据都带实时版本号：assets 同路径会被缓存咬住，固定参数会让 SSR 一直读旧数据 */
   const v = String(Date.now());
-  const asset = p => env.ASSETS.fetch(new Request(url.origin + p + (p === '/shell.html' ? '?v=' + v : '?v=1')));
+  const asset = p => env.ASSETS.fetch(new Request(url.origin + p + '?v=' + v));
 
   const [htmlRes, dataRes, reposRes] = await Promise.all([asset('/shell.html'), asset('/data.json'), asset('/repos.json')]);
   if (!htmlRes.ok) return htmlRes;
