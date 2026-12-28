@@ -8,12 +8,38 @@
 - 英文版：同一个地址加 `?lang=en`，或点右上角 `EN`
 - 技术形态：Cloudflare Worker（SSR 首页 + GitHub OAuth）＋ 静态资源（单页 React），无数据库
 
-<!-- 截图（待补，图片放 docs/screens/ 后取消注释即可）
-![首屏](docs/screens/01-home.png)
-![全部项目](docs/screens/02-home-all-projects.png)
-![项目详情](docs/screens/03-detail.png)
-![技能库](docs/screens/04-skills.png)
--->
+## 演示
+
+四段动图走的正是主要路径：首屏 → 发现 → 详情 → 技能库。
+
+<p align="center">
+  <img src="docs/gifs/01-hero.gif" width="470" alt="首屏：Hero 轮播、三步上手与项目卡">
+  <img src="docs/gifs/02-projects.gif" width="470" alt="发现页：318 张项目卡与分类筛选">
+</p>
+<p align="center">
+  <img src="docs/gifs/03-detail.gif" width="470" alt="项目详情：三步上手、作者官方演示与相似项目">
+  <img src="docs/gifs/04-skills.gif" width="470" alt="技能库：横板词条、分类与风险筛选">
+</p>
+
+完整演示视频（58 秒 1080p，含切到英文版）：[docs/tour.mp4](docs/tour.mp4)
+
+### 截图
+
+<p align="center">
+  <img src="docs/screens/01-home.webp" width="820" alt="首屏：Hero 与全部项目">
+</p>
+<p align="center">
+  <img src="docs/screens/02-projects.webp" width="404" alt="发现页：项目卡网格">
+  <img src="docs/screens/03-detail.webp" width="404" alt="项目详情页">
+</p>
+<p align="center">
+  <img src="docs/screens/04-skills.webp" width="404" alt="技能库全量词条">
+  <img src="docs/screens/05-skills-filter.webp" width="404" alt="技能库按风险筛选">
+</p>
+<p align="center">
+  <img src="docs/screens/06-latest.webp" width="404" alt="本期新增页">
+  <img src="docs/screens/07-home-en.webp" width="404" alt="英文版首页">
+</p>
 
 ## 它解决什么问题
 

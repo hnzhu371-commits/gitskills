@@ -8,12 +8,38 @@ Not an "awesome list" that only hands you links, and not a skill store that pick
 - Chinese / English: append `?lang=en` or use the `EN` toggle in the header
 - Stack: Cloudflare Worker (server-rendered home + GitHub OAuth) and static assets (single-page React). No database.
 
-<!-- Screenshots (pending — uncomment once files are in docs/screens/)
-![Home](docs/screens/01-home.png)
-![All projects](docs/screens/02-home-all-projects.png)
-![Project detail](docs/screens/03-detail.png)
-![Skills](docs/screens/04-skills.png)
--->
+## Demo
+
+Four clips, following the paths people actually take: home → discovery → project detail → skills.
+
+<p align="center">
+  <img src="docs/gifs/01-hero.gif" width="470" alt="Home: rotating hero, three-step intro, project cards">
+  <img src="docs/gifs/02-projects.gif" width="470" alt="Discovery: 318 project cards with category filters">
+</p>
+<p align="center">
+  <img src="docs/gifs/03-detail.gif" width="470" alt="Project detail: three steps, the author's own demo, similar projects">
+  <img src="docs/gifs/04-skills.gif" width="470" alt="Skills: row entries with category and risk filters">
+</p>
+
+Full tour (58 s, 1080p, includes switching to English): [docs/tour.mp4](docs/tour.mp4)
+
+### Screenshots
+
+<p align="center">
+  <img src="docs/screens/01-home.webp" width="820" alt="Home: hero and all projects">
+</p>
+<p align="center">
+  <img src="docs/screens/02-projects.webp" width="404" alt="Discovery: project grid">
+  <img src="docs/screens/03-detail.webp" width="404" alt="Project detail">
+</p>
+<p align="center">
+  <img src="docs/screens/04-skills.webp" width="404" alt="Skills index">
+  <img src="docs/screens/05-skills-filter.webp" width="404" alt="Skills filtered by risk">
+</p>
+<p align="center">
+  <img src="docs/screens/06-latest.webp" width="404" alt="This week's additions">
+  <img src="docs/screens/07-home-en.webp" width="404" alt="English home page">
+</p>
 
 ## The problem it tries to solve
 
