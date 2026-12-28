@@ -24,3 +24,6 @@ node_modules/
 Thumbs.db
 *.log
 __pycache__/
+
+# 内部审核文档不公开
+release/发布清单.md
