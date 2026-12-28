@@ -88,56 +88,6 @@ Cloudflare Worker (worker.js)
 
 没有框架、没有打包步骤跑在请求链路上：`shell.html` 里内联了 React + htm，`app-runtime.js` 是事先打好的 vendor 包，Worker 只做「拼首屏 + 转发静态资源 + 四个 OAuth 路由」。
 
-## 几个实现上值得说的点
-
-- **首屏是直出的，而且顺序和前端一致**：Worker 在服务端用与前端完全相同的 `shuffleBy` 实现、同一个 seed 打乱卡片，并把 seed 通过 `window.__SEED__` 交给前端。这样 SSR 出来的顺序和 React 接管后完全一致，不会「闪一下重排」。
-- **静态资源换了个入口名**：外壳文件叫 `shell.html` 而不是 `index.html`，每次 SSR 用 `?v=<时间戳>` 取，避开边缘缓存把旧版本咬住的问题。
-- **双语在三个层次上**：服务端按 `?lang=` / `gs_lang` cookie 决定 SSR 语言和 `<html lang>`；前端词表按 key 取中英两列；数据字段（项目副标题、专题标题、技能描述）在 JSON 里各带中英一份。
-- **登录只解决「你是谁」**：OAuth 用 `read:user` 最小权限，拿到 profile 后用 HMAC-SHA256 签名一个 `HttpOnly; Secure; SameSite=Lax` 的 cookie（30 天），**不落库、不保存 access_token**。收藏本身走 localStorage，不联网。
-- **媒体是「内容哈希 + 双尺寸」**：图片统一转 webp 并按内容哈希命名（改图就换名，天然免缓存问题），每张再生成一张 `-sm` 缩略图给卡片用；演示视频转成小体积 mp4，抽一帧做 poster。
-
-## 本地跑起来
-
-```bash
-# 需要 Node 18+ 和 Cloudflare 账号（只在部署时）
-cd cloudflare
-npx wrangler dev            # 本地起在 http://localhost:8787
-npx wrangler deploy         # 部署到 workers.dev
-```
-
-OAuth 需要三个变量：
-
-```bash
-npx wrangler secret put GITHUB_CLIENT_SECRET   # OAuth App 的 client secret
-npx wrangler secret put SESSION_SECRET         # 随便一串长随机字符串，用来签 cookie
-# GITHUB_CLIENT_ID 写在 wrangler.toml 的 [vars] 里（客户端 ID 本身是公开的）
-```
-
-在 GitHub 上新建一个 OAuth App，回调地址填 `https://<你的域名>/api/auth/callback`，scope 只需要 `read:user`。三个变量缺任意一个，`/api/auth/login` 会直接返回一张说明页，不会 500。
-
-## 数据是这么来的
-
-`_build/` 下是一条 Python 流水线，按顺序跑：
-
-| 脚本 | 干什么 | 产物 |
-| --- | --- | --- |
-| `collect.py` | 搜索候选项目、解析 README 里的原片线索 | `candidates.json` |
-| `fetch_images.py` | 下载 README 图、体检、转 webp + 缩略图 | `pool.json` + `media/*.webp` |
-| `scan_videos.py` / `probe_videos.py` | 扫 README 里的视频线索、探测体积与类型 | `videos_scan.json` / `video_probe.json` |
-| `convert_videos.py` | 下载演示片、压成小 mp4、抽帧做 poster | `video_index.json` + `media/v/*` |
-| `curate.py` | 合成站点数据（对齐 GitSteam 的 catalog 结构） | `public/data.json` |
-| `fetch_repos.py` | 抓 skills 类仓库（Star > 5,000） | `public/repos.json` |
-| `fetch_og.py` / `fetch_cover_repo.py` / `fix_src.py` | 给仓库池补官方 OG 卡或 README 真图 | `media/og/`、`media/repo/` |
-| `skills_build.py` / `skills_v2.py` | 清洗 AAS 技能索引、生成分类与风险字段 | `public/skills.json` + `media/cats/` |
-| `translate_skills.py` | 并发把英文描述翻成中文一句话（分片、断点续跑） | `zh_part_*.json` → `zh.json` |
-| `latest_build.py` | 抓上周新建的 skill 类仓库，取前 40 | `public/latest.json` |
-| `i18n_apply.py`、`i18n_patch*.py` | 把外壳与 Worker 的中文字面量抽成词表、补双语 | 改 `shell.html` / `worker.js` |
-| `hash_rename.py` | 媒体文件按内容哈希重命名并同步 JSON | `media/*` |
-
-日常更新项目卡片大致是：`collect → fetch_images → scan_videos → convert_videos → curate → hash_rename`；技能库更新是 `skills_v2 → translate_skills`；每周新作单独跑 `latest_build.py`。
-
-> 抓 GitHub 的脚本会读环境变量 `GITSKILLS_GH_TOKEN`（未登录时会被限流）。这些脚本只在你本机跑，站点运行时不依赖它们。
-
 ## 目录结构
 
 ```

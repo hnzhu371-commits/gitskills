@@ -88,56 +88,6 @@ Cloudflare Worker (worker.js)
 
 No framework and no build step in the request path: `shell.html` carries the React + htm runtime inline, `app-runtime.js` is a pre-built vendor bundle, and the Worker only assembles the first paint, forwards assets and handles four OAuth routes.
 
-## A few implementation notes
-
-- **The first paint is server-rendered, and its order matches the client.** The Worker shuffles cards with the exact same `shuffleBy` implementation and seed as the front end, then hands the seed over via `window.__SEED__`. SSR order and post-hydration order are identical — no flicker, no re-sorting.
-- **The shell file has a different name on purpose.** It is `shell.html`, not `index.html`, and is fetched with `?v=<timestamp>` on every SSR pass, so edge caches can't pin an old build.
-- **Bilingual at three layers.** The server picks the language from `?lang=` / the `gs_lang` cookie and sets `<html lang>`; the front end holds `key: [zh, en]` string tables; data fields (project subtitles, topic titles, skill descriptions) carry both languages in the JSON.
-- **Sign-in only answers "who are you".** OAuth requests the minimal `read:user` scope; the profile comes back in an HMAC-SHA256-signed `HttpOnly; Secure; SameSite=Lax` cookie (30 days). **Nothing is persisted and no access token is stored.** Saving a project is plain localStorage — no network call.
-- **Media is content-hashed and dual-size.** Images are converted to webp and named by content hash (change the image, get a new name — no cache busting needed), each with a `-sm` thumbnail for cards; demo videos are transcoded to small mp4s with a single frame extracted as the poster.
-
-## Run it locally
-
-```bash
-# Node 18+; a Cloudflare account only matters at deploy time
-cd cloudflare
-npx wrangler dev            # http://localhost:8787
-npx wrangler deploy         # ships to workers.dev
-```
-
-OAuth needs three variables:
-
-```bash
-npx wrangler secret put GITHUB_CLIENT_SECRET   # your OAuth App's client secret
-npx wrangler secret put SESSION_SECRET         # any long random string used to sign cookies
-# GITHUB_CLIENT_ID lives in wrangler.toml under [vars] — a client ID is public by design
-```
-
-Create a GitHub OAuth App with the callback set to `https://<your-domain>/api/auth/callback` and scope `read:user`. If any of the three variables is missing, `/api/auth/login` returns an explanatory page instead of a 500.
-
-## How the data is built
-
-`_build/` holds a Python pipeline, run in this order:
-
-| Script | What it does | Output |
-| --- | --- | --- |
-| `collect.py` | Searches candidate projects, parses README demo hints | `candidates.json` |
-| `fetch_images.py` | Downloads README images, validates, converts to webp + thumbnail | `pool.json` + `media/*.webp` |
-| `scan_videos.py` / `probe_videos.py` | Scans README video hints, probes size and type | `videos_scan.json` / `video_probe.json` |
-| `convert_videos.py` | Downloads demos, transcodes to small mp4, extracts poster frames | `video_index.json` + `media/v/*` |
-| `curate.py` | Assembles site data (aligned with GitSteam's catalog shape) | `public/data.json` |
-| `fetch_repos.py` | Fetches skill-type repos (>5,000 stars) | `public/repos.json` |
-| `fetch_og.py` / `fetch_cover_repo.py` / `fix_src.py` | Fills repo covers with official OG cards or real README images | `media/og/`, `media/repo/` |
-| `skills_build.py` / `skills_v2.py` | Cleans the AAS skill index into categories and risk fields | `public/skills.json` + `media/cats/` |
-| `translate_skills.py` | Concurrently translates English descriptions into one-line Chinese (sharded, resumable) | `zh_part_*.json` → `zh.json` |
-| `latest_build.py` | Fetches skill-type repos created last week, top 40 | `public/latest.json` |
-| `i18n_apply.py`, `i18n_patch*.py` | Extracts Chinese string literals into tables and adds English | edits `shell.html` / `worker.js` |
-| `hash_rename.py` | Renames media by content hash and updates the JSON | `media/*` |
-
-A routine project-card refresh is `collect → fetch_images → scan_videos → convert_videos → curate → hash_rename`; the skills index refreshes with `skills_v2 → translate_skills`; the weekly digest is a single `latest_build.py` run.
-
-> The GitHub-facing scripts read `GITSKILLS_GH_TOKEN` from the environment (unauthenticated calls get rate-limited). They run on your machine only — the live site never depends on them.
-
 ## Repository layout
 
 ```
