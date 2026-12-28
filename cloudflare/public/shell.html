@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- gitskills build 2026-12-28 22:47 shuffle-list -->
 <title>Gitskills · 3,978 个 agent 技能 + 带演示原片的 GitHub 项目</title>
-<meta name="description" content="Gitskills：agentic-awesome-skills 全量 3,978 个 agent 技能，按分类、风险等级、Claude / Codex 适配筛选；另有 44 个带官方演示原片的 GitHub 创意项目。">
+<meta name="description" content="Gitskills：agentic-awesome-skills 全量 3,978 个 agent 技能，按分类、风险等级、Claude / Codex 适配筛选；另有一批带官方演示原片的 GitHub 创意项目。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 <style>
 *{box-sizing:border-box}
@@ -65,27 +65,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gh{font-weight:750;letter-spacing:-.05em}
 
 /* Hero */
-.hero{position:relative;height:clamp(400px,54vh,580px);overflow:hidden;isolation:isolate}
+.hero{position:relative;overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:-8%;filter:blur(48px) brightness(.4) saturate(1.2);transform:scale(1.12);z-index:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover}
-.hero-main{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:34px 22px 0}
-.hero-main img{max-width:min(60%,780px);max-height:100%;object-fit:contain;border-radius:10px;
-  box-shadow:0 30px 70px -24px rgba(0,0,0,.9);animation:fade .6s}
+.hero-main{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;padding:24px 22px 0}
+.hero-main img{animation:fade .6s}
 @keyframes fade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
-/* 纯图首屏：整块就是那张海报，文字不再叠上去 */
-.hero.banner-mode{height:auto;min-height:0}
-.hero.banner-mode .hero-main{position:relative;inset:auto;padding:24px 22px 0}
-.hero.banner-mode .hero-bg{display:none}
-.hero.banner-mode .hero-main img{max-width:min(74%,1060px);border-radius:0;box-shadow:none}
-.hero-link{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
-.hero-link img{transition:transform .35s ease}
-.hero-link:hover img{transform:scale(1.012)}
-.hero.banner-mode .hero-grad{display:none}
-.hero.banner-mode .hero-body{position:relative;bottom:auto;padding:10px 0 26px;background:none}
+/* 首屏统一纯图模式：每一张都是同一规格的 16:9 大图/视频，不带文字块 */
+.hero-link{display:block;width:min(74%,1060px);margin:0 auto;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+  background:#0a0a0b;box-shadow:0 28px 66px -24px rgba(0,0,0,.85)}
+.hero-link img,.hero-link video{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s ease}
+.hero-link:hover img,.hero-link:hover video{transform:scale(1.008)}
 .hero-grad{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(to top,var(--bg) 3%,rgba(10,10,11,.93) 25%,rgba(10,10,11,.34) 62%,rgba(10,10,11,.55) 100%)}
-.hero-body{position:absolute;left:0;right:0;bottom:0;z-index:3;padding-bottom:48px;
-  background:linear-gradient(to top,rgba(8,8,9,.9) 30%,rgba(8,8,9,.5) 70%,transparent)}
+.hero-body{position:relative;z-index:3;padding:10px 0 26px}
 .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .hero-txt{max-width:640px}
 .hero h1{margin:0 0 12px;font-size:clamp(30px,4.2vw,50px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
@@ -463,13 +456,9 @@ a.skrow{text-decoration:none;color:inherit}
   .auth .gh-txt{display:none}
   .wrap{padding:0 14px}
   .hero{height:auto;min-height:0}
-  .hero-main{position:relative;inset:auto;height:236px;padding:20px 14px 0}
-  .hero-main img{max-width:100%;max-height:100%}
-  .hero-grad{background:linear-gradient(to top,var(--bg) 2%,rgba(10,10,11,.72) 32%,transparent 72%)}
-  .hero-body{position:relative;bottom:auto;margin-top:-46px}
-  .hero.banner-mode .hero-main{height:auto;padding:14px 14px 0}
-  .hero.banner-mode .hero-main img{max-width:100%;max-height:none}
-  .hero.banner-mode .hero-body{margin-top:0;padding:8px 0 18px}
+  .hero-main{padding:14px 14px 0}
+  .hero-link{width:100%;border-radius:8px}
+  .hero-body{padding:8px 0 18px}
   .hero-row{flex-direction:column;align-items:stretch;gap:16px}
   .hero p{font-size:14px}
   .bars{position:relative;bottom:auto;margin-top:18px}
@@ -565,6 +554,7 @@ const T = {
   "none.desc": ["暂无描述", "No description"],
   "none.intro": ["暂无介绍", "No description yet"],
   "none.license": ["未标注", "Unlabeled"],
+  "lic.custom": ["自定义许可", "Custom license"],
   "none.pushed": ["未知", "Unknown"],
   "btn.backTrending": ["返回热门", "Back to trending"],
   "btn.backHome": ["回首页", "Back home"],
@@ -733,6 +723,7 @@ const T = {
   "topics.unit": ["个项目", "projects"]
 };
 const t = k => {const v = T[k]; return v ? (en() ? v[1] : v[0]) : k;};
+const licName = x => !x ? t('none.license') : (x === 'NOASSERTION' ? t('lic.custom') : x);
 /* 媒体图的标题 / 注释：数据里存的是中文，英文页按映射翻 */
 const MT_EN = {'官方主视觉': 'Official key visual', '实机界面': 'Live interface', '使用效果': 'Result', '细节 / 对比': 'Detail / comparison',
   '首屏': 'Landing', '发现页': 'Discovery', '项目详情': 'Project detail', '技能库': 'Skills'};
@@ -862,35 +853,17 @@ function Hero({list, onOpen}) {
   if (!list.length) return null;
   const cur = list[i % list.length];
   const shot = cur.media[0];
-  /* heroStill：指定一张静态图当首屏主视觉，就不用视频（免得画面与标题文字打架） */
+  /* heroStill：pin 项目用品牌海报，其余用演示视频/首图；统一纯图模式，不带文字块 */
   const v = cur.heroStill ? null : cur.video;
   const heroFile = cur.heroStill || shot.file;
-  const banner = !!cur.heroBanner;
-  return html`<section class=${'hero' + (banner ? ' banner-mode' : '')}>
-    <div class="hero-bg">${v
-      ? html`<video src=${v.file} poster=${v.poster} muted loop playsInline autoPlay preload="none"></video>`
-      : html`<img src=${heroFile} alt=""/>`}</div>
-    <div class="hero-main" key=${cur.id}>${v
-      ? html`<video src=${v.file} poster=${v.poster} muted loop playsInline autoPlay></video>`
-      : banner
-        ? html`<a class="hero-link" href=${'#/p/' + cur.id} onClick=${e => {e.preventDefault(); onOpen(cur.id);}}>
-            <img src=${heroFile} alt=${cur.name}/></a>`
-        : html`<img src=${heroFile} alt=${cur.name}/>`}</div>
-    <div class="hero-grad"></div>
+  return html`<section class="hero">
+    <div class="hero-main" key=${cur.id}>
+      <a class="hero-link" href=${'#/p/' + cur.id} onClick=${e => {e.preventDefault(); onOpen(cur.id);}}>
+        ${v ? html`<video src=${v.file} poster=${v.poster} muted loop playsInline autoPlay></video>`
+            : html`<img src=${heroFile} alt=${cur.name}/>`}
+      </a>
+    </div>
     <div class="hero-body"><div class="wrap"><div class="hero-row">
-      ${banner ? '' : html`<div class="hero-txt">
-        <h1>${cur.name}</h1>
-        <div class="hero-meta">
-          <span>${catLabel(cur.cat)}</span><span class="dot">·</span>
-          <span>${cur.media.length} ${t('u.demos')}</span><span class="dot">·</span>
-          <span class="mono">★ ${fmt(cur.stars)}</span>
-        </div>
-        <p>${pSub(cur)}</p>
-        <div class="hero-acts">
-          <a class="btn btn-p" href=${'#/p/' + cur.id} onClick=${e => {e.preventDefault(); onOpen(cur.id);}}>▷ ${t('hero.watch')}</a>
-          <a class="btn btn-g" href=${cur.repo} target="_blank" rel="noopener">☆ Star</a>
-        </div>
-      </div>`}
       <div class="rail">
         <button class="rail-btn" onClick=${() => setI(v => (v - 1 + list.length) % list.length)}>‹</button>
         <span class="rail-n mono"><b>${String((i % list.length) + 1).padStart(2, '0')}</b> / ${String(list.length).padStart(2, '0')}</span>
@@ -1176,7 +1149,7 @@ function RepoDetail({repos, data, id}) {
           <div class="dt-meta">
             <span class="pill">${catLabel(cat)}</span>
             ${r.lang && html`<span class="pill">${r.lang}</span>`}
-            ${r.license && html`<span class="pill">${r.license}</span>`}
+            ${html`<span class="pill">${licName(r.license)}</span>`}
             <span class="pill mono">★ ${fmt(r.stars)}</span>
             <span class="pill">${t('pill.pushed')} ${r.pushed || t('risk.unknown')}</span>
             ${r.archived && html`<span class="pill">${t('repo.archived')}</span>`}
@@ -1212,7 +1185,7 @@ function RepoDetail({repos, data, id}) {
           </div>
           <div class="panel">
             <h3>${t('repo.data')}</h3>
-            <div class="kv"><div class="v">★ ${fmt(r.stars)} · ${t('pill.pushed')} ${r.pushed || t('risk.unknown')}${r.license ? ' · ' + r.license : ''}</div></div>
+            <div class="kv"><div class="v">★ ${fmt(r.stars)} · ${t('pill.pushed')} ${r.pushed || t('risk.unknown')}${' · ' + licName(r.license)}</div></div>
           </div>
           ${topics.length ? html`<div class="panel"><h3>${t('repo.tags')}</h3>
             <div class="tags">${topics.map(t => html`<span class="tag" key=${t}>${t}</span>`)}</div></div>` : ''}
@@ -1569,8 +1542,8 @@ function Detail({data, id, onOpen, saved, toggle}) {
         <p class="dt-sub">${pSub(p)}</p>
         <div class="dt-meta">
           <span class="pill">${catLabel(p.cat)}</span>
-          <span class="pill">${p.lang}</span>
-          <span class="pill">${p.license}</span>
+          ${p.lang && html`<span class="pill">${p.lang}</span>`}
+          <span class="pill">${licName(p.license)}</span>
           <span class="pill mono">★ ${fmt(p.stars)}</span>
           <span class="pill">${t('pill.pushed')} ${p.pushed}</span>
           ${pTags(p).map((x, k) => html`<span class="pill" key=${k}>#${x}</span>`)}
