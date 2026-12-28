@@ -141,6 +141,10 @@ def main():
     for r in top:
         print("   %-40s ★%-6d %s" % (r["full"], r["stars"], r.get("pushed", "")))
 
+    # 收口：去重（池与精选）、重算总数、清掉瞎填的语言
+    import finalize
+    finalize.main()
+
 
 if __name__ == "__main__":
     main()
