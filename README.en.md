@@ -12,34 +12,22 @@ Not an "awesome list" that only hands you links, and not a skill store that pick
 
 Four clips, following the paths people actually take: home → discovery → project detail → skills.
 
-<p align="center">
-  <img src="docs/gifs/01-hero.gif" width="330" alt="Home: rotating hero, three-step intro, project cards">
-  <img src="docs/gifs/02-projects.gif" width="330" alt="Discovery: 318 project cards with category filters">
-</p>
-<p align="center">
-  <img src="docs/gifs/03-detail.gif" width="330" alt="Project detail: three steps, the author's own demo, similar projects">
-  <img src="docs/gifs/04-skills.gif" width="330" alt="Skills: row entries with category and risk filters">
-</p>
+| | |
+|:--:|:--:|
+| ![Home: rotating hero, three-step intro, project cards](docs/gifs/01-hero.gif) | ![Discovery: 318 project cards with category filters](docs/gifs/02-projects.gif) |
+| ![Project detail: three steps, the author's own demo, similar projects](docs/gifs/03-detail.gif) | ![Skills: row entries with category and risk filters](docs/gifs/04-skills.gif) |
 
 Full tour (58 s, 1080p, includes switching to English): [docs/tour.mp4](docs/tour.mp4)
 
 ### Screenshots
 
-<p align="center">
-  <img src="docs/screens/01-home.webp" width="700" alt="Home: hero and all projects">
-</p>
-<p align="center">
-  <img src="docs/screens/02-projects.webp" width="336" alt="Discovery: project grid">
-  <img src="docs/screens/03-detail.webp" width="336" alt="Project detail">
-</p>
-<p align="center">
-  <img src="docs/screens/04-skills.webp" width="336" alt="Skills index">
-  <img src="docs/screens/05-skills-filter.webp" width="336" alt="Skills filtered by risk">
-</p>
-<p align="center">
-  <img src="docs/screens/06-latest.webp" width="336" alt="This week's additions">
-  <img src="docs/screens/07-home-en.webp" width="336" alt="English home page">
-</p>
+![Home: hero and all projects](docs/screens/01-home.webp)
+
+| | |
+|:--:|:--:|
+| ![Discovery: project grid](docs/screens/02-projects.webp) | ![Project detail](docs/screens/03-detail.webp) |
+| ![Skills index](docs/screens/04-skills.webp) | ![Skills filtered by risk](docs/screens/05-skills-filter.webp) |
+| ![This week's additions](docs/screens/06-latest.webp) | ![English home page](docs/screens/07-home-en.webp) |
 
 ## The problem it tries to solve
 
