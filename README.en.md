@@ -13,12 +13,12 @@ Not an "awesome list" that only hands you links, and not a skill store that pick
 Four clips, following the paths people actually take: home → discovery → project detail → skills.
 
 <p align="center">
-  <img src="docs/gifs/01-hero.gif" width="470" alt="Home: rotating hero, three-step intro, project cards">
-  <img src="docs/gifs/02-projects.gif" width="470" alt="Discovery: 318 project cards with category filters">
+  <img src="docs/gifs/01-hero.gif" width="330" alt="Home: rotating hero, three-step intro, project cards">
+  <img src="docs/gifs/02-projects.gif" width="330" alt="Discovery: 318 project cards with category filters">
 </p>
 <p align="center">
-  <img src="docs/gifs/03-detail.gif" width="470" alt="Project detail: three steps, the author's own demo, similar projects">
-  <img src="docs/gifs/04-skills.gif" width="470" alt="Skills: row entries with category and risk filters">
+  <img src="docs/gifs/03-detail.gif" width="330" alt="Project detail: three steps, the author's own demo, similar projects">
+  <img src="docs/gifs/04-skills.gif" width="330" alt="Skills: row entries with category and risk filters">
 </p>
 
 Full tour (58 s, 1080p, includes switching to English): [docs/tour.mp4](docs/tour.mp4)
@@ -26,19 +26,19 @@ Full tour (58 s, 1080p, includes switching to English): [docs/tour.mp4](docs/tou
 ### Screenshots
 
 <p align="center">
-  <img src="docs/screens/01-home.webp" width="820" alt="Home: hero and all projects">
+  <img src="docs/screens/01-home.webp" width="700" alt="Home: hero and all projects">
 </p>
 <p align="center">
-  <img src="docs/screens/02-projects.webp" width="404" alt="Discovery: project grid">
-  <img src="docs/screens/03-detail.webp" width="404" alt="Project detail">
+  <img src="docs/screens/02-projects.webp" width="336" alt="Discovery: project grid">
+  <img src="docs/screens/03-detail.webp" width="336" alt="Project detail">
 </p>
 <p align="center">
-  <img src="docs/screens/04-skills.webp" width="404" alt="Skills index">
-  <img src="docs/screens/05-skills-filter.webp" width="404" alt="Skills filtered by risk">
+  <img src="docs/screens/04-skills.webp" width="336" alt="Skills index">
+  <img src="docs/screens/05-skills-filter.webp" width="336" alt="Skills filtered by risk">
 </p>
 <p align="center">
-  <img src="docs/screens/06-latest.webp" width="404" alt="This week's additions">
-  <img src="docs/screens/07-home-en.webp" width="404" alt="English home page">
+  <img src="docs/screens/06-latest.webp" width="336" alt="This week's additions">
+  <img src="docs/screens/07-home-en.webp" width="336" alt="English home page">
 </p>
 
 ## The problem it tries to solve
