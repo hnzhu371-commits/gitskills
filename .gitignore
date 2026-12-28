@@ -1,0 +1,26 @@
+# 采集/构建的中间产物不进仓库
+_build/*.json
+_build/*.log
+_build/*.err
+_build/live*.html
+_build/t.html
+_build/_check.js
+_build/live*.png
+
+# 分类插画素材缓存（站点已不再引用，227 MB）
+_build/catimg/
+
+# 发布素材的工作区与未采用的截图
+release/_work/
+release/screens/
+
+# Cloudflare 本地状态
+.wrangler/
+.wrangler.toml.bak
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/

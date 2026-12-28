@@ -1,0 +1,21 @@
+# 采集/构建的中间产物不进仓库
+_build/*.json
+_build/*.log
+_build/*.err
+_build/live*.html
+_build/t.html
+_build/_check.js
+
+# 发布素材的工作区
+release/_work/
+
+# Cloudflare 本地状态
+.wrangler/
+.wrangler.toml.bak
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
