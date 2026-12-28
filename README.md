@@ -17,8 +17,6 @@
 | ![首屏：Hero 轮播、三步上手与项目卡](docs/gifs/01-hero.gif) | ![发现页：318 张项目卡与分类筛选](docs/gifs/02-projects.gif) |
 | ![项目详情：三步上手、作者官方演示与相似项目](docs/gifs/03-detail.gif) | ![技能库：横板词条、分类与风险筛选](docs/gifs/04-skills.gif) |
 
-完整演示视频（58 秒 1080p，含切到英文版）：[docs/tour.mp4](docs/tour.mp4)
-
 ### 截图
 
 ![首屏：Hero 与全部项目](docs/screens/01-home.webp)

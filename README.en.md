@@ -17,8 +17,6 @@ Four clips, following the paths people actually take: home → discovery → pro
 | ![Home: rotating hero, three-step intro, project cards](docs/gifs/01-hero.gif) | ![Discovery: 318 project cards with category filters](docs/gifs/02-projects.gif) |
 | ![Project detail: three steps, the author's own demo, similar projects](docs/gifs/03-detail.gif) | ![Skills: row entries with category and risk filters](docs/gifs/04-skills.gif) |
 
-Full tour (58 s, 1080p, includes switching to English): [docs/tour.mp4](docs/tour.mp4)
-
 ### Screenshots
 
 ![Home: hero and all projects](docs/screens/01-home.webp)
