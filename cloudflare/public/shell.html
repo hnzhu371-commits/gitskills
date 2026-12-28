@@ -512,6 +512,8 @@ const html = htm.bind(React.createElement);
 const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'm'
   : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'k' : String(n);
 const go = h => { location.hash = h; window.scrollTo({ top: 0, behavior: 'instant' }); };
+/* 换页/整页重载时不让浏览器自己复原滚动位置，滚动一律由页面控制（进详情回顶、回列表归位） */
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
 /* ---------- 多语言：简体中文 / English ---------- */
 /* 数据版本号：改了任何一个 json 就换一下，免得浏览器吃旧缓存 */
 const DATA_V = '2026-12-28-3';
