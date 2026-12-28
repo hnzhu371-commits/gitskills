@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/banner.png" alt="Gitskills：在 Gitskills 上寻找你的 skill"></p>
+
 # Gitskills
 
 [中文](README.md) · [English](README.en.md)

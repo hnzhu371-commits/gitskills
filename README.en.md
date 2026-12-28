@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/banner.png" alt="Gitskills — find the skill you need on Gitskills"></p>
+
 # Gitskills
 
 [中文](README.md) · [English](README.en.md)
