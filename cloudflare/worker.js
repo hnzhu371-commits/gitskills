@@ -283,20 +283,22 @@ function ssrHome(data, repos, seed, en) {
   <div class="search"><span>⌕</span><input placeholder="${en ? 'Search projects, use cases' : '搜索项目、玩法'}"/></div>
   <div class="lang"><a class="lg${en ? '' : ' on'}" href="?lang=zh">简中</a><a class="lg${en ? ' on' : ''}" href="?lang=en">EN</a></div>
   <div class="auth"><a class="btn btn-p" href="/api/auth/login"><span class="gh">&lt;/&gt;</span><span class="gh-txt">${en ? 'Sign in with GitHub' : 'GitHub 登录'}</span></a></div>
-</div></header>` + (hero && shot ? `<section class="hero">
+</div></header>` + (hero && shot ? `<section class="hero${hero.heroBanner ? ' banner-mode' : ''}">
   <div class="hero-bg">${heroVid
     ? `<video src="${esc(heroVid.file)}" poster="${esc(heroVid.poster)}" muted loop playsinline autoplay preload="none"></video>`
     : `<img src="${esc(heroImg)}" alt=""/>`}</div>
   <div class="hero-main">${heroVid
     ? `<video src="${esc(heroVid.file)}" poster="${esc(heroVid.poster)}" muted loop playsinline autoplay></video>`
-    : `<img src="${esc(heroImg)}" alt="${esc(hero.name)}"/>`}</div>
+    : (hero.heroBanner
+      ? `<a class="hero-link" href="#/p/${esc(hero.id)}"><img src="${esc(heroImg)}" alt="${esc(hero.name)}"/></a>`
+      : `<img src="${esc(heroImg)}" alt="${esc(hero.name)}"/>`)}</div>
   <div class="hero-grad"></div>
-  <div class="hero-body"><div class="wrap"><div class="hero-row"><div class="hero-txt">
+  ${hero.heroBanner ? '' : `<div class="hero-body"><div class="wrap"><div class="hero-row"><div class="hero-txt">
     <h1>${esc(hero.name)}</h1>
     <div class="hero-meta"><span>${esc(catLabel(hero.cat, en))}</span><span class="dot">·</span><span>${(hero.media || []).length} ${en ? 'demos' : '项演示'}</span><span class="dot">·</span><span class="mono">★ ${fmtN(hero.stars)}</span></div>
     <p>${esc((en && hero.en && hero.en.subtitle) ? hero.en.subtitle : hero.subtitle)}</p>
     <div class="hero-acts"><a class="btn btn-p" href="#/p/${esc(hero.id)}">▷ ${en ? 'Watch demo' : '观看演示'}</a><a class="btn btn-g" href="${esc(hero.repo)}" target="_blank" rel="noopener">☆ Star</a></div>
-  </div></div></div></div>
+  </div></div></div></div>`}
 </section>` : '') + `<div class="wrap">
   <section class="sec">
     <div class="sec-hd"><h2>${en ? 'All projects' : '全部项目'} · ${allCount}</h2><a class="more" href="#/topics">☰ ${en ? 'Browse topics ›' : '浏览专题 ›'}</a></div>

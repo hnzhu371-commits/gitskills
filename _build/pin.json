@@ -97,5 +97,7 @@
    "dur": 15,
    "sourceUrl": "https://gitskills.hnzhu371.workers.dev/"
   }
- ]
+ ],
+ "heroStill": "media/banner-hero.webp",
+ "heroBanner": true
 }

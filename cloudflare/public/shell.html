@@ -72,6 +72,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-main img{max-width:min(60%,780px);max-height:100%;object-fit:contain;border-radius:10px;
   box-shadow:0 30px 70px -24px rgba(0,0,0,.9);animation:fade .6s}
 @keyframes fade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+/* 纯图首屏：整块就是那张海报，文字不再叠上去 */
+.hero.banner-mode{height:auto;min-height:0}
+.hero.banner-mode .hero-main{position:relative;inset:auto;padding:24px 22px 0}
+.hero.banner-mode .hero-bg{display:none}
+.hero.banner-mode .hero-main img{max-width:min(74%,1060px);border-radius:0;box-shadow:none}
+.hero-link{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.hero-link img{transition:transform .35s ease}
+.hero-link:hover img{transform:scale(1.012)}
+.hero.banner-mode .hero-grad{display:none}
+.hero.banner-mode .hero-body{position:relative;bottom:auto;padding:10px 0 26px;background:none}
 .hero-grad{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(to top,var(--bg) 3%,rgba(10,10,11,.93) 25%,rgba(10,10,11,.34) 62%,rgba(10,10,11,.55) 100%)}
 .hero-body{position:absolute;left:0;right:0;bottom:0;z-index:3;padding-bottom:48px;
@@ -457,6 +467,9 @@ a.skrow{text-decoration:none;color:inherit}
   .hero-main img{max-width:100%;max-height:100%}
   .hero-grad{background:linear-gradient(to top,var(--bg) 2%,rgba(10,10,11,.72) 32%,transparent 72%)}
   .hero-body{position:relative;bottom:auto;margin-top:-46px}
+  .hero.banner-mode .hero-main{height:auto;padding:14px 14px 0}
+  .hero.banner-mode .hero-main img{max-width:100%;max-height:none}
+  .hero.banner-mode .hero-body{margin-top:0;padding:8px 0 18px}
   .hero-row{flex-direction:column;align-items:stretch;gap:16px}
   .hero p{font-size:14px}
   .bars{position:relative;bottom:auto;margin-top:18px}
@@ -852,16 +865,20 @@ function Hero({list, onOpen}) {
   /* heroStill：指定一张静态图当首屏主视觉，就不用视频（免得画面与标题文字打架） */
   const v = cur.heroStill ? null : cur.video;
   const heroFile = cur.heroStill || shot.file;
-  return html`<section class="hero">
+  const banner = !!cur.heroBanner;
+  return html`<section class=${'hero' + (banner ? ' banner-mode' : '')}>
     <div class="hero-bg">${v
       ? html`<video src=${v.file} poster=${v.poster} muted loop playsInline autoPlay preload="none"></video>`
       : html`<img src=${heroFile} alt=""/>`}</div>
     <div class="hero-main" key=${cur.id}>${v
       ? html`<video src=${v.file} poster=${v.poster} muted loop playsInline autoPlay></video>`
-      : html`<img src=${heroFile} alt=${cur.name}/>`}</div>
+      : banner
+        ? html`<a class="hero-link" href=${'#/p/' + cur.id} onClick=${e => {e.preventDefault(); onOpen(cur.id);}}>
+            <img src=${heroFile} alt=${cur.name}/></a>`
+        : html`<img src=${heroFile} alt=${cur.name}/>`}</div>
     <div class="hero-grad"></div>
     <div class="hero-body"><div class="wrap"><div class="hero-row">
-      <div class="hero-txt">
+      ${banner ? '' : html`<div class="hero-txt">
         <h1>${cur.name}</h1>
         <div class="hero-meta">
           <span>${catLabel(cur.cat)}</span><span class="dot">·</span>
@@ -873,7 +890,7 @@ function Hero({list, onOpen}) {
           <a class="btn btn-p" href=${'#/p/' + cur.id} onClick=${e => {e.preventDefault(); onOpen(cur.id);}}>▷ ${t('hero.watch')}</a>
           <a class="btn btn-g" href=${cur.repo} target="_blank" rel="noopener">☆ Star</a>
         </div>
-      </div>
+      </div>`}
       <div class="rail">
         <button class="rail-btn" onClick=${() => setI(v => (v - 1 + list.length) % list.length)}>‹</button>
         <span class="rail-n mono"><b>${String((i % list.length) + 1).padStart(2, '0')}</b> / ${String(list.length).padStart(2, '0')}</span>
